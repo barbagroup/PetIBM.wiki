@@ -1,4 +1,4 @@
-### Dependencies
+## Dependencies
 
 Ensure that the following dependencies are installed before compiling PetIBM:
 
@@ -8,7 +8,7 @@ Ensure that the following dependencies are installed before compiling PetIBM:
 
 PetIBM has been tested and run on Ubuntu 12.04 and Mac OS X 10.9.
 
-#### GNU C++ Compiler (`g++`)
+### GNU C++ Compiler (`g++`)
 
 On Ubuntu, install `g++` using the following command:
 
@@ -24,7 +24,7 @@ Software developers will find it useful to install all of them.
 
 `g++` can be installed on Mac OS X by installing XCode through the App Store.
 
-#### Git (`git`)
+### Git (`git`)
 
 Install `git`. On Ubuntu, this can be done via the Terminal using the following command:
 
@@ -32,7 +32,7 @@ Install `git`. On Ubuntu, this can be done via the Terminal using the following 
 
 You can download and install `git` on OS X from [here](http://git-scm.com/download/mac).
 
-#### PETSc
+### PETSc
 
 Install PETSc-3.5.0 in the optimized mode by running the following:
 
@@ -67,7 +67,7 @@ the available configure flags.
 The PETSc Users Manual and the Manual Pages can be found on their 
 [documentation page](http://www.mcs.anl.gov/petsc/documentation/index.html).
 
-### Set environment variables
+## Set environment variables
 
 Before compiling PetIBM, set the environment variables `PETSC_DIR` and `PETSC_ARCH`. **These will be displayed at the 
 end of the configure step during PETSc installation**. You can either set them through the command line or insert the 
@@ -82,7 +82,7 @@ the same in C shell. Restart the terminal or source the file:
     > source $HOME/.bashrc
 
 
-### Compiling PetIBM
+## Compiling PetIBM
 
 Create a local copy of the PetIBM repository:
 
@@ -94,7 +94,7 @@ Compile all the files:
     > cd PetIBM
     > make
 
-### Run a test case
+## Run a test case
 
 The following case simulates flow over an impulsively started 2-D circular cylinder at Reynolds number 40. It runs with 
 2 MPI processes.
