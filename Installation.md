@@ -1,5 +1,3 @@
-# Installation
-
 ## Dependencies
 
 Ensure that the following dependencies are installed before compiling PetIBM:
