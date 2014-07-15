@@ -2,7 +2,6 @@ To run the following cases, first switch to the PetIBM root directory:
 
     > cd $PETIBM_DIR
 
-<a name='Cavity-Re100'/>
 ## Lid-driven cavity at Re=100
 
 Run the case in parallel:
