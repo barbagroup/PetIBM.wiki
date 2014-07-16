@@ -1,3 +1,5 @@
+## Example
+
 The simulation parameters do not depend on the dimensionality of the flow, and so the same template can be used for both 2-D and 3-D flows:
 
     - type: simulation
