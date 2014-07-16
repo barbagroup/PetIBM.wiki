@@ -37,12 +37,12 @@
 
 * **direction**: `x`, `y` or `z` 
 
-The nodes along each direction of the mesh are specified separately. Each edge of the domain is split into smaller sections, and the cells within these sections either constitute a uniform grid or an exponential grid. For each of these sections, we specify the number of cells in the section, and the stretching ratio between consecutive cells. For a uniform section, the stretching ratio is 1.
+The nodes along each direction of the mesh are specified separately. Each edge of the domain is split into smaller subdomains, and the cells within these subdomains either constitute a uniform grid or an exponential grid. For each of these subdomains, we specify the number of cells and the stretching ratio between consecutive cells. For a uniform section, the stretching ratio is 1.
 
 Consider the edge along the x-axis in the above example file:
 
-* **start**: This is the coordinate of the starting node of the mesh, which is the lowest coordinate along that edge.
-* **subDomains**: We now specify the properties of each subsection of the edge. In the above example we have three such sections. The options for each are:
+* **start**: This is the coordinate of the starting node of the mesh, which is the lowest coordinate along an edge in a particular direction.
+* **subDomains**: We now specify the properties of each section of the edge. In the above example we have three such sections. The options for each are:
   * **end**: The start node of the first section is obtained from **start**, and the end node is specified by **end**. For subsequent sections, the **end** node of the previous section is the start node for the current one.
   * **cells**: Number of cells that the current section must be divided into.
   * **stretchRatio**: The ratio between the widths of consecutive cells. The value is greater than one in a region where the cell widths increase along the positive direction, less than one if the cell widths decrease along the positive direction, and equal to 1 for a uniform grid.  
