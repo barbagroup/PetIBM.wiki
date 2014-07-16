@@ -2,4 +2,4 @@
 * [[Installation]]
 * [[2D Examples|2D-Examples]]
   * [[Lid-driven cavity at Re=100|2D-Examples#lid-driven-cavity-at-re100]]
-  * [[Flow over a cylinder at Re=40|2D-Examples#flow-over-a-circular-cyinder-at-re40]]
+  * [[Flow over cylinder at Re=40|2D-Examples#flow-over-a-circular-cyinder-at-re40]]
