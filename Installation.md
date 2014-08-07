@@ -4,7 +4,7 @@ Ensure that the following dependencies are installed before compiling PetIBM:
 
 * GNU C++ Compiler(`g++`) version 4.4 or above
 * Git distributed version control system (`git`)
-* PETSc version 3.4.0 or above
+* PETSc version 3.4
 
 PetIBM has been tested and run on Ubuntu 12.04 and Mac OS X 10.9.
 
