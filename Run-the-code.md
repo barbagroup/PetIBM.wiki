@@ -42,13 +42,11 @@ And call it from the command line:
 
 ## Command line options
 
-Only one command line option is mandatory, and that is the `-caseFolder` option. This gives the location of the input files for the simulation. To run the case of 
+Only one command line option is mandatory, and that is the `-caseFolder` option. This gives the location of the input files for the simulation. To run the case of flow in a lid-driven square cavity at Reynolds number 100 with two processes, use the following command:
 
-Any of the PETSc command line options can be passed to the program. For example, to print a performance summary at the end of the run, use the flag `-log_summary`:
+    > mpiexec -n 2 bin/PetIBM2d -caseFolder cases/2d/lidDrivenCavity/Re100
 
-    > mpiexec -n 2 bin/PetIBM2d -caseFolder cases/2d/lidDrivenCavity/Re100 -log_summary
-
-To set any of the options related to the Krylov solver used to calculate the intermediate velocity, use the prefix `sys1_`. For example, to use a relative tolerance of 1e-6 to test for convergence:
+Any of the PETSc command line options can be passed to the program. To set the options related to the Krylov solver used to calculate the intermediate velocity, use the prefix `sys1_`. For example, to use a relative tolerance of 1e-6 to test for convergence:
 
     > mpiexec -n 2 bin/PetIBM2d -caseFolder cases/2d/lidDrivenCavity/Re100 -sys1_ksp_rtol 1e-6
 
