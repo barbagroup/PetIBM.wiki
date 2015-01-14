@@ -9,3 +9,4 @@ All of the output files are written into the same folder where the input files o
   * `qx.dat`, `qy.dat` and `qz.dat`: PETSc binary files that store vectors of the x, y and z components of the velocity fluxes through each of the cell faces in the domain.
   * `phi.dat`: PETSc binary file that stores a vector of the values of discrete pressure in all cells in the domain.
   * `fTilde.dat`: This file is written if an immersed boundary is present in the flow. It is a PETSc binary file that stores a vector of the rescaled body forces calculated at every boundary point.
+  * Along with the above files, the corresponding `.info` files are also written, which are used by PETSc.
