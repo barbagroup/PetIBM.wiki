@@ -2,6 +2,13 @@ Three postprocessing scripts are available in the folder `${PETIBM_DIR}/scripts/
 
 ## `plot.py`
 
+This script can be used to plot the x and y components of velocity, the pressure and the vorticity at every saved time step of a 2-D PetIBM simulation. It uses the `python` module `matplotlib` to generate the plots.
+
+	> ./scripts/python/plot.py -folder cases/2d/cylinder/Re40
+
+For a list of all the command line options, run the script with the `-h` or `--help` flag:
+    
+	> ./scripts/python/plot.py -h
 	usage: plot.py [-h] [-folder FOLDER] [-xmin XMIN] [-xmax XMAX] [-ymin YMIN]
 	               [-ymax YMAX] [-vortlim VORTLIM] [-numlevels NUMLEVELS]
 	               [-startStep STARTSTEP] [-nsave NSAVE] [-nt NT]
