@@ -22,4 +22,4 @@ This script generates VTK files of the velocity field in a specified cuboidal re
 
 	> ./scripts/python/plot.py -folder cases/2d/cylinder/Re40 -startStep 200 -nsave 200
 
-These files can then be visualized using [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/) [Paraview](http://www.paraview.org/).
+These files can then be visualized using [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/) or [Paraview](http://www.paraview.org/). These visualization softwares also have options to view derived quantities such as vorticity or streamlines, and also allow you to define custom flow quantities such as the Q-criterion.
