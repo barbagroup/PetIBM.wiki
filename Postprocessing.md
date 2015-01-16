@@ -15,3 +15,11 @@ To specify the extents of the plot region, use the following options:
 For a complete list of available command line options, run the script with the `-h` or `--help` flag:
     
 	> ./scripts/python/plot.py -h
+
+## `plot2d.py`
+
+This script generates VTK files of the velocity field in a specified cuboidal region of the flow. These files are generated for every save point, or can be generated for a subset of save points by using the options `-startStep` and `-nsave`.
+
+	> ./scripts/python/plot.py -folder cases/2d/cylinder/Re40 -startStep 200 -nsave 200
+
+These files can then be visualized using [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/) [Paraview](http://www.paraview.org/).
