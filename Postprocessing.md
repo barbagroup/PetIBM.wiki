@@ -20,6 +20,6 @@ For a complete list of available command line options, run the script with the `
 
 This script generates VTK files of the velocity field in a specified cuboidal region of the flow. These files are generated for every save point, or can be generated for a subset of save points by using the options `-startStep` and `-nsave`.
 
-	> ./scripts/python/plot.py -folder cases/2d/cylinder/Re40 -startStep 200 -nsave 200
+	> ./scripts/python/plot.py -folder cases/2d/cylinder/Re40 -startStep 100 -nsave 100
 
 These files can then be visualized using [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/) or [Paraview](http://www.paraview.org/). These visualization softwares also have options to view derived quantities such as vorticity or streamlines, and also allow you to define custom flow quantities such as the Q-criterion.
