@@ -32,4 +32,4 @@ This script generates VTK files of the velocity field in a specified cuboidal re
 
 ## Visualizing the VTK files
 
-The files output by `plot2d.py` or `plot3d.py` can be visualized using [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/) or [Paraview](http://www.paraview.org/). These software also have options to view derived quantities such as vorticity or streamlines, and also allow you to define custom flow quantities such as the Q-criterion.
+The files output by `plot2d.py` or `plot3d.py` that contain the velocity fields can be visualized using [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/) or [Paraview](http://www.paraview.org/). These software also have options to view derived quantities such as vorticity or streamlines, and allow you to define custom flow quantities such as the Q-criterion.
