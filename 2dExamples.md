@@ -1,43 +1,63 @@
-## Lid-driven cavity at Re=100
+## Lid-driven cavity flow at Re=100
 
-The fluid is in a square domain spanning [0,1]x[0,1], surrounded by solid walls on all sides. The top wall moves tangentially with velocity 1.0, and the fluid has kinematic viscosity 0.01. Using the side of the square as the characteristic length and the speed of the top wall as the characteristic velocity, the flow has Reynolds number 100.
+The input files for this example are located in the directory `$PETIBM_DIR/examples/2d/lidDrivenCavity/Re100`.
 
-In the current example, the fluid region is discretized using a uniform 32x32 grid, the fluid starts from rest, and the simulation is advanced in time in steps of 0.02 for 1000 time steps. The flow reaches steady state at the end of the simulation.
+The fluid, with kinematic viscosity `0.01` is enclosed in a two-dimensional box that spans `[0.0, 1.0]` in both directions. All solid walls are fixed except the top one that moves in the x-direction at velocity speed `1.0`. The Reynolds number of the flow, based on the box-length and the top-wall speed, is `100`. The fluid is initially at rest and the top-wall impulsively starts moving.
 
-To run the case in parallel, first switch to the PetIBM root directory and call the corresponding rule in the `makefile`:
+The computational domains discretized using a uniform `32x32` Cartesian grid. We choose a time-increment of `0.02`.
 
-    > cd $PETIBM_DIR
-    > make cavityRe100Parallel
+To run the case in parallel using `4` MPI processes, change directory to your PetIBM build directory, then:
 
-The code is run using 4 MPI processes. Information related to the simulation is printed on the screen, along with the time steps when the flow data is saved.
+    > cd examples
+    > make examples
+    > make cavity2dRe100Parallel
 
-After the simulation is complete, post-process the results:
+The program runs for `1000` time-steps, and saves the numerical solution at the final time-step (at which we consider the flow has reach a steady-state).
 
-    > python scripts/python/plot.py -folder cases/2d/lidDrivenCavity/Re100
+We may now post-process the results:
 
-The x-velocity, y-velocity, vorticity and pressure are plotted and saved in the folder `cases/2d/lidDrivenCavity/Re100/output`. The following figures show the velocity contours at the end of the simulation:
+    > python $PETIBM_DIR/scripts/python plotFields2d.py --case 2d/lidDrivenCavity/Re100
 
-<img src="https://cloud.githubusercontent.com/assets/6268735/3593211/3731e81e-0c80-11e4-8c60-03e1a39658d5.png" alt="x-velocity: Lid-driven cavity at Re=100" height="400px"/>
+The command-line above, generates the contours of the velocity components, the pressure field and the vorticity field after `1000` time-steps. The figures are saved as `.png` files in the sub-folder `images` of the simulation directory.
 
-<img src="https://cloud.githubusercontent.com/assets/6268735/3593213/3bef0bac-0c80-11e4-9d1a-9bdce81f214c.png" alt="y-velocity: Lid-driven cavity at Re=100" height="400px"/>
+Here are the figures generated:
 
-## Flow over a circular cyinder at Re=40
+[[images/lidDrivenCavity2dRe100/pressure0001000.png]]
 
-A circular cylinder of diameter 1.0 is placed at the center of a domain spanning [-15,15]x[-15,15]. The initial velocity of the fluid in the domain is (1, 0). The boundary conditions on the velocity are as follows: Dirichlet conditions at the inlet and the top and bottom boundaries, with value equal to the freestream velocity (1,0), and a convective boundary condition at the outlet, with the fluid transported out of the boundary at freestream velocity.
+[[images/lidDrivenCavity2dRe100/uVelocity0001000.png]]
 
-Run the simulation:
+[[images/lidDrivenCavity2dRe100/vVelocity0001000.png]]
 
-    > cd $PETIBM_DIR
-    > make cylinderRe40
+[[images/lidDrivenCavity2dRe100/vorticity0001000.png]]
 
-The flow is calculated for a total time of 3.0, in steps of 0.01. 2 MPI processes are used. The data is saved every 50 time steps.
 
-Postprocess the results:
+## flow over a circular cylinder at Re=40
 
-    > python scripts/python/plot.py -folder cases/2d/cylinder/Re40 -ymin -2 -ymax 2 -xmin -1.5 -xmax 3
+A circular cylinder of diameter `1.0` is placed at the center of a two-dimensional domain spanning `[-15,15]x[-15,15]`. The initial velocity of the fluid in the domain is `(1, 0)`. Dirichlet boundary conditions for the velocity are on all edges (velocity set to `(1.0, 0.0)`), except at the outlet where a the fluid is convective outside the domain in the x-direction at speed `1.0`. The Reynolds number, based on the freestream speed and the diameter of the circular cylinder, is `40`.
 
-We specify the extent of the plotting region through the command line options (the default behavior is to plot the entire domain). The output images are stored in the folder `cases/2d/cylinder/Re40/output`. The following are the vorticity and pressure plots at time step 300:
+The computational domain is discretized using an stretched grid with `186x186` cells. The uniform region consists of the box `[-0.6, 0.6]x[-0.6, 0.6]` that contains `48x48` cells, giving a grid-resolution of `0.025` in both directions. Then, a stretching-ratio of `1.05` is applied in all directions from the edges of the uniform region to the domain limits.
 
-<img src="https://cloud.githubusercontent.com/assets/6268735/3594444/d7226534-0c9d-11e4-9733-9d801110f736.png" alt="Vorticity: Flow over a cylinder at Re=40" height="400px"/>
+We run the simulation for `300` time-steps with time-increment of `0.01`, saving the numerical solution every `50` iterations.
 
-<img src="https://cloud.githubusercontent.com/assets/6268735/3594445/da5c5a5c-0c9d-11e4-8642-78edd6c04113.png" alt="Pressure: Flow over a cylinder at Re=40" height="400px"/>
+To run this example using `2` MPI processes, navigate to your PetIBM build directory, then:
+
+    > cd examples
+    > make examples
+    > make cylinder2dRe40
+
+You may now post-process the results:
+
+    > python $PETIBM_DIR/scripts/python/plotFields2d.py --case 2d/cylinder/Re40 \
+                  -- bottom-left -2.0 -2.0 \
+                  --top-right 4.0 2.0 \
+                  --no-velocity \
+                  --pressure-range -1.0 0.5 101 \
+                  --vorticity-range -1.0 1.0 101
+
+The command-line above generates the contours within the box `[-2.0, 4.0]x[-2.0, 2.0]` of the pressure field, the vorticity field (between `-1.0` and `1.0` using `101` contours), excluding the velocity fields, at each time-step saved.
+
+Here are the figures generated:
+
+[[images/cylinder2dRe40/pressure0000300.png]]
+
+[[images/cylinder2dRe40/vorticity0000300.png]]
