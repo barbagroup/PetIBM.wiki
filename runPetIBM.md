@@ -14,7 +14,7 @@ For example, to compute the 2d flow over a circular cylinder at Reynolds number 
 
 ## Run in Parallel
 
-To run the code in parallel, use `mpiexec` from you build directory:
+To run the code in parallel, use `mpiexec` from your build directory:
 
     > mpiexec -n 4 bin/petibm2d -caseFolder examples/2d/cylinder/Re40
 
