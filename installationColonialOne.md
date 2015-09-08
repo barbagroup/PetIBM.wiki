@@ -28,10 +28,10 @@ Configure and build an debugging version of PETSc:
     > export PETSC_DIR=$HOME/sfw/petsc/3.5.2
     > export PETSC_ARCH=linux-dbg
     > ./configure --PETSC_ARCH=$PETSC_ARCH \
-    --with-mpi-dir=/c1/apps/mpich/3.1.4 \
-    --with-blas-lib=/c1/apps/blas/gcc/1/lib64/libblas.a \
-    --with-lapack-lib=/c1/apps/lapack/gcc/3.4.1/lib/liblapack.a \
-    --with-shared-libraries=0
+                  --with-mpi-dir=/c1/apps/mpich/3.1.4 \
+                  --with-blas-lib=/c1/apps/blas/gcc/1/lib64/libblas.a \
+                  --with-lapack-lib=/c1/apps/lapack/gcc/3.4.1/lib/liblapack.a \
+                  --with-shared-libraries=0
     > make all
     > make test
 
@@ -40,29 +40,16 @@ Configure and build an optimized version of PETSc:
     > export PETSC_DIR=$HOME/sfw/petsc/3.5.2
     > export PETSC_ARCH=linux-opt
     > ./configure --PETSC_ARCH=$PETSC_ARCH \
-    --with-debugging=0 \
-    --COPTFLAGS=-O3 --CXXOPTFLAGS=-O3 --FOPTFLAGS=-O3 \
-    --with-mpi-dir=/c1/apps/mpich/3.1.4 \
-    --with-blas-lib=/c1/apps/blas/gcc/1/lib64/libblas.a \
-    --with-lapack-lib=/c1/apps/lapack/gcc/3.4.1/lib/liblapack.a \
-    --with-shared-libraries=0
+                  --with-debugging=0 \
+                  --COPTFLAGS=-O3 --CXXOPTFLAGS=-O3 --FOPTFLAGS=-O3 \
+                  --with-mpi-dir=/c1/apps/mpich/3.1.4 \
+                  --with-blas-lib=/c1/apps/blas/gcc/1/lib64/libblas.a \
+                  --with-lapack-lib=/c1/apps/lapack/gcc/3.4.1/lib/liblapack.a \
+                  --with-shared-libraries=0
     > make all
     > make test
 
 The debugging mode is recommended when deceloping the code. For production runs, you should the optimized mode.
-
-
-#### Get Boost
-
-The parser used in PetIBM to go through the input files requires some Boost header files.
-If the Boost library is not already installed on your machine, you may type the following command-lines:
-
-    > cd $HOME/sfw
-    > mkdir -p boost/1.57.0
-    > wget http://sourceforge.net/projects/boost/files/boost/1.57.0/boost_1_57_0.tar.gz
-    > tar -xvf boost_1_57_0.tar.gz -C boost/1.57.0 --strip-components=1
-
-That's it! We only need some header files from the Boost library.
 
 
 #### Build PetIBM
@@ -91,9 +78,9 @@ Configure and build PetIBM using the optimized PETSc build:
     > export PETSC_ARCH=linux-opt
     > mkdir petibm-linux-opt && cd petibm-linux-opt
     > $PETIBM_DIR/configure --prefix=$HOME/sfw/petibm/petibm-linux-opt \
-    --with-boost=$HOME/sfw/boost/1.57.0 \
-    CC=/c1/apps/mpich/3.1.4/bin/mpicc \
-    CXX=/c1/apps/mpich/3.1.4/bin/mpicxx
+                            CC=/c1/apps/mpich/3.1.4/bin/mpicc \
+                            CXX=/c1/apps/mpich/3.1.4/bin/mpicxx \
+                            CXXFLAGS="-std=c++0x"
     > make all
     > make check
     > make install
@@ -104,9 +91,9 @@ You may also want to build a debugging version:
     > export PETSC_ARCH=linux-dbg
     > mkdir petibm-linux-dbg && cd petibm-linux-dbg
     > $PETIBM_DIR/configure --prefix=$HOME/sfw/petibm/petibm-linux-dbg \
-    --with-boost=$HOME/sfw/boost/1.57.0 \
-    CC=/c1/apps/mpich/3.1.4/bin/mpicc \
-    CXX=/c1/apps/mpich/3.1.4/bin/mpicxx
+                            CC=/c1/apps/mpich/3.1.4/bin/mpicc \
+                            CXX=/c1/apps/mpich/3.1.4/bin/mpicxx \
+                            CXXFLAGS="-std=c++0x"
     > make all
     > make check
     > make install
@@ -124,18 +111,14 @@ Navigate to your simulation directory, for instance `$HOME/sfw/petibm/petibm-lin
 In the submission script, you should make sure to load the required modules before calling the executable. Here is what could look like a submission script if I want to simulation the 2d cylinder case at Reynolds number `40`, using `4` MPI processes on a single node, on the `short` partition, with a time-limit of `15` minutes:
 
     #!/bin/sh
-
     #SBATCH --job-name="cylinder2dRe40_n4"
-    #SBATCH --output=log_cylinder2dRe40_n4.out
-    #SBATCH --error=log_cylinder2dRe40_n4.err
+    #SBATCH --output=log_cylinder2dRe40_n4_%j.out
+    #SBATCH --error=log_cylinder2dRe40_n4_%j.err
     #SBATCH --partition=short
     #SBATCH --time=00:15:00
     #SBATCH -n 4
-
     module load mpich/3.1.4
-
-    mpirun $HOME/sfw/petibm-linux-opt/bin/petibm2d -caseFolder $PWD \
-            {+ PETSc command-line arguments}
+    mpirun $HOME/sfw/petibm-linux-opt/bin/petibm2d -directory $PWD
 
 Then, you can submit your job to the `short` partition:
 

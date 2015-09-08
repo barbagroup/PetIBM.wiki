@@ -8,10 +8,10 @@ Note: text is case-sensitive.
 ## 2d example
 The following file could be used to simulate external flows over bodies:
 
-    - dimensions: 2
-      nu: 0.025
+    - nu: 0.025
       initialVelocity: [1.0, 0.0]
       initialPerturbation: [0.0, 0.0]
+      initialCustomField: false
       boundaryConditions:
         - location: xMinus
           u: [DIRICHLET, 1.0]
@@ -28,10 +28,10 @@ The following file could be used to simulate external flows over bodies:
 
 
 ## File options
-* **dimensions**: (mandatory) use `2` for a 2d simulation and `3` for a 3d simulation.
 * **nu**: (mandatory) the kinematic viscosity of the fluid. Can be any positive number.
 * **initialVelocity**: (mandatory) this is the initial velocity of the fluid set throughout the computational domain. For 2d flows, two components are required within square brackets, separated by a comma.
 * **initialPertubation**: (optional) adds an initial perturbation to the velocity field, which can be useful an instability in the flow needs to be triggered. The perturbation corresponds to a Taylor-Green vortex. The first component of the `initialPerturbation` is the strength of the vortex while the second one is the frequency. For a non-perturbed flow, just remove this line.
+* **initialCustomField**: (optional) Boolean flag to tell that the initial velocity field is provided by the user and will be read from the file `q.dat` located in the sub-folder `0000000` of the simulation directory.
 * **boundaryConditions**: (mandatory) specifies the velocity boundary condition on each edge of the domain. These are listed in subsections, which need to be indented using two spaces.
   * Each boundary edge is represented by its relative **location** on the cartesian axes - `xMinus`, `xPlus`, `yMinus` and `yPlus`.
   * For each component of velocity (**u**, **v** -- and **w** in 3d) on the boundary, you can specify the type of boundary condition and an associated value. There are four types currently available: `DIRICHLET`, `NEUMANN`, `CONVECTIVE` and `PERIODIC`.

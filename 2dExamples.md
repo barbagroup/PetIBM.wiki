@@ -10,7 +10,7 @@ To run the case in parallel using `4` MPI processes, change directory to your Pe
 
     > cd examples
     > make examples
-    > make cavity2dRe100Parallel
+    > make lidDrivenCavity2dRe100Parallel
 
 The program runs for `1000` time-steps, and saves the numerical solution at the final time-step (at which we consider the flow has reach a steady-state).
 
@@ -47,12 +47,13 @@ To run this example using `2` MPI processes, navigate to your PetIBM build direc
 
 You may now post-process the results:
 
-    > python $PETIBM_DIR/scripts/python/plotFields2d.py --case 2d/cylinder/Re40 \
-                  -- bottom-left -2.0 -2.0 \
-                  --top-right 4.0 2.0 \
-                  --no-velocity \
-                  --pressure-range -1.0 0.5 101 \
-                  --vorticity-range -1.0 1.0 101
+    > python $PETIBM_DIR/scripts/python/plotFields2d.py \
+    >       --case 2d/cylinder/Re40 \
+    >       -- bottom-left -2.0 -2.0 \
+    >       --top-right 4.0 2.0 \
+    >       --no-velocity \
+    >       --pressure-range -1.0 0.5 101 \
+    >       --vorticity-range -1.0 1.0 101
 
 The command-line above generates the contours within the box `[-2.0, 4.0]x[-2.0, 2.0]` of the pressure field, the vorticity field (between `-1.0` and `1.0` using `101` contours), excluding the velocity fields, at each time-step saved.
 
