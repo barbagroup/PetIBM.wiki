@@ -16,7 +16,7 @@ The program runs for `1000` time-steps, and saves the numerical solution at the 
 
 We may now post-process the results:
 
-    > python $PETIBM_DIR/scripts/python plotFields2d.py --case 2d/lidDrivenCavity/Re100
+    > python $PETIBM_DIR/scripts/python/plotFields2d.py --case 2d/lidDrivenCavity/Re100
 
 The command-line above, generates the contours of the velocity components, the pressure field and the vorticity field after `1000` time-steps. The figures are saved as `.png` files in the sub-folder `images` of the simulation directory.
 
@@ -49,7 +49,7 @@ You may now post-process the results:
 
     > python $PETIBM_DIR/scripts/python/plotFields2d.py \
     >       --case 2d/cylinder/Re40 \
-    >       -- bottom-left -2.0 -2.0 \
+    >       --bottom-left -2.0 -2.0 \
     >       --top-right 4.0 2.0 \
     >       --no-velocity \
     >       --pressure-range -1.0 0.5 101 \
